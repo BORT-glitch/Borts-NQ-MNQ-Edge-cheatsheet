@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Borts Edge — Cheatsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg:       #000000;
+    --panel:    #0a0a0a;
+    --border:   #1a1a1a;
+    --accent:   #1F6FEB;
+    --green:    #00FF64;
+    --orange:   #FFA500;
+    --magenta:  #FF00C8;
+    --white:    #E6EDF3;
+    --subtle:   #484F58;
+    --gold:     #FFD700;
+    --red:      #FF3C3C;
+    --darkblue: #003282;
+    --cyan:     #00DCDC;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'JetBrains Mono', monospace;
+    overflow: hidden;
+  }
+
+  .container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    flex-shrink: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--accent);
+    padding: clamp(4px, 1.2vh, 10px) clamp(8px, 1.5vw, 20px);
+    display: flex;
+    align-items: center;
+    gap: clamp(6px, 1vw, 16px);
+  }
+
+  .header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(12px, 2.2vw, 28px);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .header-sub {
+    font-size: clamp(8px, 1vw, 12px);
+    color: var(--subtle);
+    white-space: nowrap;
+  }
+
+  .header-badge {
+    margin-left: auto;
+    font-size: clamp(7px, 0.9vw, 11px);
+    color: var(--green);
+    border: 1px solid var(--green);
+    padding: 1px 6px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    flex-shrink: 0;
+    display: flex;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+
+  .tab {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(9px, 1.3vw, 14px);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: clamp(3px, 0.8vh, 8px) clamp(8px, 1.5vw, 18px);
+    color: var(--subtle);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .tab:hover { color: var(--white); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ── CONTENT ── */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    padding: clamp(6px, 1.2vh, 14px) clamp(8px, 1.5vw, 18px);
+  }
+  .content::-webkit-scrollbar { width: 4px; }
+  .content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── SECTION HEADER ── */
+  .sec {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(9px, 1.4vw, 15px);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: clamp(3px, 0.6vh, 6px) 0;
+    margin-top: clamp(6px, 1.2vh, 14px);
+    margin-bottom: clamp(3px, 0.5vh, 6px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── TABLE ── */
+  .tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(8px, 1.1vw, 12px);
+    line-height: 1.4;
+  }
+  .tbl th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(8px, 1.1vw, 13px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--panel);
+    padding: clamp(3px, 0.5vh, 6px) clamp(6px, 0.8vw, 10px);
+    text-align: left;
+    border: 1px solid var(--border);
+  }
+  .tbl td {
+    padding: clamp(3px, 0.5vh, 6px) clamp(6px, 0.8vw, 10px);
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .tbl tr:nth-child(even) td { background: var(--panel); }
+  .tbl tr:nth-child(odd)  td { background: #050505; }
+
+  /* ── COLORS ── */
+  .c-accent  { color: var(--accent); }
+  .c-green   { color: var(--green); }
+  .c-orange  { color: var(--orange); }
+  .c-magenta { color: var(--magenta); }
+  .c-gold    { color: var(--gold); }
+  .c-red     { color: var(--red); }
+  .c-cyan    { color: var(--cyan); }
+  .c-subtle  { color: var(--subtle); }
+  .c-white   { color: var(--white); }
+  .bold      { font-weight: 700; }
+
+  /* ── SCORE BADGES ── */
+  .score {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: clamp(14px, 2.5vw, 28px);
+    display: inline-block;
+    width: clamp(20px, 3vw, 36px);
+    text-align: center;
+    margin-right: 4px;
+  }
+
+  /* ── CHAIN ── */
+  .chain {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: clamp(4px, 0.8vw, 10px);
+    padding: clamp(6px, 1vh, 12px);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    margin-bottom: clamp(4px, 0.8vh, 8px);
+  }
+  .chain-item {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(10px, 1.6vw, 18px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .chain-arrow {
+    color: var(--subtle);
+    font-size: clamp(10px, 1.4vw, 16px);
+  }
+
+  /* ── STEP ROWS ── */
+  .step-row {
+    display: flex;
+    gap: clamp(6px, 1vw, 12px);
+    align-items: flex-start;
+    padding: clamp(4px, 0.7vh, 8px) 0;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(8px, 1.1vw, 12px);
+  }
+  .step-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(10px, 1.6vw, 18px);
+    font-weight: 800;
+    color: var(--accent);
+    min-width: clamp(18px, 2.5vw, 30px);
+    flex-shrink: 0;
+  }
+  .step-label {
+    font-weight: 700;
+    color: var(--white);
+    min-width: clamp(60px, 9vw, 120px);
+    flex-shrink: 0;
+    font-size: clamp(8px, 1.1vw, 12px);
+  }
+  .step-desc { color: var(--subtle); flex: 1; }
+
+  /* ── DO/DONT ── */
+  .dodonts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(4px, 0.6vw, 8px);
+  }
+  .do-col { border: 1px solid #1a3a1a; border-radius: 2px; overflow: hidden; }
+  .dont-col { border: 1px solid #3a1a1a; border-radius: 2px; overflow: hidden; }
+  .do-header {
+    background: #0a1a0a;
+    padding: clamp(3px, 0.5vh, 6px) clamp(6px, 0.8vw, 10px);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(9px, 1.3vw, 14px);
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: 0.06em;
+  }
+  .dont-header {
+    background: #1a0a0a;
+    padding: clamp(3px, 0.5vh, 6px) clamp(6px, 0.8vw, 10px);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(9px, 1.3vw, 14px);
+    font-weight: 700;
+    color: var(--red);
+    letter-spacing: 0.06em;
+  }
+  .do-item, .dont-item {
+    padding: clamp(3px, 0.5vh, 5px) clamp(6px, 0.8vw, 10px);
+    font-size: clamp(8px, 1vw, 11px);
+    border-top: 1px solid var(--border);
+    line-height: 1.4;
+  }
+  .do-item { background: #050f05; color: var(--white); }
+  .dont-item { background: #0f0505; color: var(--white); }
+
+  /* ── SETTINGS ── */
+  .setting-row {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr 2fr;
+    gap: clamp(4px, 0.6vw, 8px);
+    padding: clamp(3px, 0.5vh, 6px) 0;
+    border-bottom: 1px solid var(--border);
+    font-size: clamp(8px, 1.1vw, 12px);
+    align-items: start;
+  }
+  .setting-name { color: var(--white); font-weight: 600; }
+  .setting-val  { color: var(--gold); }
+  .setting-desc { color: var(--subtle); line-height: 1.4; }
+
+  /* ── BG BADGES ── */
+  .bg-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(6px, 1vw, 12px);
+    padding: clamp(4px, 0.7vh, 8px);
+    border: 1px solid var(--border);
+    margin-bottom: clamp(3px, 0.4vh, 5px);
+    border-radius: 2px;
+    font-size: clamp(8px, 1.1vw, 12px);
+  }
+  .bg-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(9px, 1.3vw, 14px);
+    font-weight: 800;
+    white-space: nowrap;
+    min-width: clamp(60px, 9vw, 110px);
+    flex-shrink: 0;
+  }
+
+  /* ── INTEGRATION BOX ── */
+  .int-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: clamp(4px, 0.6vw, 8px);
+    padding: clamp(4px, 0.6vh, 8px);
+    border: 1px solid var(--border);
+    margin-bottom: clamp(3px, 0.4vh, 5px);
+    font-size: clamp(8px, 1.1vw, 12px);
+    border-radius: 2px;
+  }
+  .int-label { font-weight: 700; }
+  .int-desc  { color: var(--subtle); line-height: 1.4; }
+
+
+  /* ── RULE ROWS ── */
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    gap: clamp(8px, 1.2vw, 16px);
+    padding: clamp(5px, 0.8vh, 10px) clamp(8px, 1vw, 14px);
+    background: var(--panel);
+    margin-bottom: clamp(3px, 0.4vh, 5px);
+    border-radius: 2px;
+    font-size: clamp(8px, 1.1vw, 12px);
+  }
+  .rule-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(9px, 1.3vw, 14px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    min-width: clamp(90px, 13vw, 170px);
+    flex-shrink: 0;
+    padding-top: 1px;
+  }
+  .rule-desc {
+    color: var(--white);
+    line-height: 1.5;
+    flex: 1;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    flex-shrink: 0;
+    border-top: 1px solid var(--border);
+    padding: clamp(3px, 0.5vh, 6px) clamp(8px, 1.5vw, 18px);
+    font-size: clamp(7px, 0.9vw, 10px);
+    color: var(--subtle);
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-title">Borts Edge</div>
+    <div class="header-sub">Intermarket Trading System · NQ1! · 30s · RTH Only</div>
+    <div class="header-badge">v5.2 LIVE</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="show('rules')">Trade Rules</div>
+    <div class="tab" onclick="show('legend')">Color Legend</div>
+    <div class="tab" onclick="show('scores')">Signal Scores</div>
+    <div class="tab" onclick="show('chain')">Lead-Lag Chain</div>
+    <div class="tab" onclick="show('decision')">3-Step Decision</div>
+    <div class="tab" onclick="show('dodonts')">Do / Don't</div>
+    <div class="tab" onclick="show('settings')">Settings</div>
+    <div class="tab" onclick="show('smt')">SMT Divergence</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ── TRADE RULES ── -->
+    <div id="rules" class="page active">
+
+      <div class="sec">▌ The Four Rules — Know These Cold</div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--orange); background:#0f0a00;">
+        <div class="rule-label" style="color:var(--orange);">■ ORANGE + BLUE<br>SAME SIDE</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">Both above zero = <span style="color:var(--green); font-weight:700;">trade is real — LONG.</span>&nbsp;&nbsp; Both below zero = <span style="color:var(--red); font-weight:700;">trade is real — SHORT.</span>&nbsp;&nbsp; Opposite sides = lower conviction, reduce size or skip.</div>
+      </div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--green); background:#030f05;">
+        <div class="rule-label" style="color:var(--green);">■ LIME MOVING<br>FIRST</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">Lime green (QQQ) accelerating away from zero before the triangle fires = <span style="color:var(--gold); font-weight:700;">window is opening. Get ready.</span>&nbsp;&nbsp; This is your early warning. Eyes on the chart.</div>
+      </div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--accent); background:#00081a;">
+        <div class="rule-label" style="color:var(--accent);">■ BLUE CLOSING<br>INSIDE BANDS</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">Blue spread moving back inside the black bands after a signal = <span style="color:var(--red); font-weight:700;">too late. Skip it.</span>&nbsp;&nbsp; The window is closing. Wait for the next setup. Never chase a closing spread.</div>
+      </div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--magenta); background:#0f0010;">
+        <div class="rule-label" style="color:var(--magenta);">■ LIME STALLING<br>WHILE WIDE</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">Blue spread still wide but lime green (QQQ) rolling back toward zero = <span style="color:var(--red); font-weight:700;">move is dying. Don't chase.</span>&nbsp;&nbsp; QQQ ran out of steam. NQ won't catch up. Stand down.</div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.5vh,16px)">▌ Score — Simple Version</div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:clamp(3px,0.5vw,6px); margin-bottom:clamp(6px,1vh,12px);">
+        <div style="background:#1a1a00; border:1px solid #3a3a00; border-radius:2px; padding:clamp(6px,1vh,12px); text-align:center;">
+          <div style="color:var(--gold); font-family:'Barlow Condensed',sans-serif; font-size:clamp(22px,3.5vw,42px); font-weight:800; line-height:1;">1</div>
+          <div style="color:var(--white); font-size:clamp(8px,1.1vw,12px); margin-top:4px; font-weight:700;">MAYBE</div>
+          <div style="color:var(--subtle); font-size:clamp(7px,1vw,11px); margin-top:3px;">1 contract<br>tight stop<br>quick exit</div>
+        </div>
+        <div style="background:#1a0f00; border:1px solid #3a2000; border-radius:2px; padding:clamp(6px,1vh,12px); text-align:center;">
+          <div style="color:var(--orange); font-family:'Barlow Condensed',sans-serif; font-size:clamp(22px,3.5vw,42px); font-weight:800; line-height:1;">2</div>
+          <div style="color:var(--white); font-size:clamp(8px,1.1vw,12px); margin-top:4px; font-weight:700;">NORMAL SIZE</div>
+          <div style="color:var(--subtle); font-size:clamp(7px,1vw,11px); margin-top:3px;">standard entry<br>nearest Wave<br>level target</div>
+        </div>
+        <div style="background:#051a08; border:1px solid #0a3a18; border-radius:2px; padding:clamp(6px,1vh,12px); text-align:center;">
+          <div style="color:var(--green); font-family:'Barlow Condensed',sans-serif; font-size:clamp(22px,3.5vw,42px); font-weight:800; line-height:1;">3</div>
+          <div style="color:var(--white); font-size:clamp(8px,1.1vw,12px); margin-top:4px; font-weight:700;">PULL TRIGGER</div>
+          <div style="color:var(--subtle); font-size:clamp(7px,1vw,11px); margin-top:3px;">full size<br>watch close<br>next VP level</div>
+        </div>
+        <div style="background:#031508; border:1px solid #0a4a18; border-radius:2px; padding:clamp(6px,1vh,12px); text-align:center;">
+          <div style="color:var(--green); font-family:'Barlow Condensed',sans-serif; font-size:clamp(22px,3.5vw,42px); font-weight:800; line-height:1; text-shadow: 0 0 10px rgba(0,255,100,0.8);">4</div>
+          <div style="color:var(--green); font-size:clamp(8px,1.1vw,12px); margin-top:4px; font-weight:800;">LET IT RIDE</div>
+          <div style="color:var(--subtle); font-size:clamp(7px,1vw,11px); margin-top:3px;">max size<br>stop to BE<br>once running</div>
+        </div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.5vh,16px)">▌ Go Long / Go Short — Quick Check</div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(4px,0.6vw,8px);">
+        <div>
+          <div style="background:#051a08; border:1px solid #1a4a20; border-radius:2px; padding:clamp(6px,1vh,12px); font-size:clamp(8px,1.1vw,12px);">
+            <div style="color:var(--green); font-family:'Barlow Condensed',sans-serif; font-size:clamp(11px,1.6vw,18px); font-weight:800; margin-bottom:clamp(4px,0.6vh,8px);">▲ GO LONG</div>
+            <div style="color:var(--green); margin-bottom:3px;">▲ Green triangle fires</div>
+            <div style="color:var(--orange); margin-bottom:3px;">▲ Orange above zero</div>
+            <div style="color:#003fdd; margin-bottom:3px;">▲ Blue above black band</div>
+            <div style="color:var(--green); margin-bottom:3px;">▲ Lime green rising</div>
+            <div style="color:var(--magenta);">▲ Magenta above zero</div>
+          </div>
+        </div>
+        <div>
+          <div style="background:#1a0505; border:1px solid #4a2020; border-radius:2px; padding:clamp(6px,1vh,12px); font-size:clamp(8px,1.1vw,12px);">
+            <div style="color:var(--red); font-family:'Barlow Condensed',sans-serif; font-size:clamp(11px,1.6vw,18px); font-weight:800; margin-bottom:clamp(4px,0.6vh,8px);">▼ GO SHORT</div>
+            <div style="color:var(--red); margin-bottom:3px;">▼ Red triangle fires</div>
+            <div style="color:var(--orange); margin-bottom:3px;">▼ Orange below zero</div>
+            <div style="color:#003fdd; margin-bottom:3px;">▼ Blue below black band</div>
+            <div style="color:var(--red); margin-bottom:3px;">▼ Lime green falling</div>
+            <div style="color:var(--magenta);">▼ Magenta below zero</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.5vh,16px)">▌ DXY % Divergence Rule — Reading the Grey Line</div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--orange); background:#0f0a00;">
+        <div class="rule-label" style="color:var(--orange);">■ THE SETUP</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">DXY flips <span style="color:var(--green); font-weight:700;">negative %</span> on the chart scale while NQ is still flat or positive = <span style="color:var(--gold); font-weight:700;">divergence is opening. Watch closely.</span></div>
+      </div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--red); background:#0f0800;">
+        <div class="rule-label" style="color:var(--red);">■ FAKE OUT<br>FILTER</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">One bar below zero = <span style="color:var(--red); font-weight:700;">noise. Ignore it.</span> DXY must hold negative % for <span style="color:var(--gold); font-weight:700;">3-5 consecutive bars (90-150 seconds)</span> and be deepening. If it dips and snaps back — not real.</div>
+      </div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--green); background:#030f05;">
+        <div class="rule-label" style="color:var(--green);">■ CONFIRMATION</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">DXY negative 3+ bars AND NQ not responding yet = divergence confirmed. <span style="color:var(--gold); font-weight:700;">Watch the yellow velocity line in the pane.</span> If it spikes at the same moment — two independent signals agreeing. That's your highest conviction setup.</div>
+      </div>
+
+      <div class="rule-row" style="border-left: 3px solid var(--gold); background:#0a0800; margin-bottom:clamp(8px,1.5vh,16px);">
+        <div class="rule-label" style="color:var(--gold);">■ REAL EXAMPLE<br>FRI APR 24</div>
+        <div class="rule-desc" style="font-size:clamp(9px,1.3vw,14px);">10:35 AM — DXY had been negative % for several minutes. NQ still at session low not responding. Yellow velocity spiked. Green triangle fired. <span style="color:var(--green); font-weight:700;">NQ rallied 120 points.</span> That sustained DXY negative period was the real signal.</div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.5vh,16px)">▌ Stand Aside</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:clamp(3px,0.5vw,6px);">
+        <div class="rule-row" style="border-left:3px solid #555; background:#0f0800; flex-direction:column; gap:2px;">
+          <div style="color:var(--orange); font-weight:700; font-size:clamp(8px,1.1vw,12px);">✕ DARK BG</div>
+          <div style="color:var(--subtle); font-size:clamp(7px,1vw,11px);">DXY hard block. Stay out entirely.</div>
+        </div>
+        <div class="rule-row" style="border-left:3px solid #555; background:#0f0800; flex-direction:column; gap:2px;">
+          <div style="color:var(--orange); font-weight:700; font-size:clamp(8px,1.1vw,12px);">✕ SPREAD CLOSING</div>
+          <div style="color:var(--subtle); font-size:clamp(7px,1vw,11px);">Blue back inside bands. Too late.</div>
+        </div>
+        <div class="rule-row" style="border-left:3px solid #555; background:#0f0800; flex-direction:column; gap:2px;">
+          <div style="color:var(--orange); font-weight:700; font-size:clamp(8px,1.1vw,12px);">✕ SCORE 1 MIDDAY</div>
+          <div style="color:var(--subtle); font-size:clamp(7px,1vw,11px);">11:30–1:00 PM low conviction. Skip.</div>
+        </div>
+      </div>
+
+    </div>
+    <!-- ── LEGEND ── -->
+    <div id="legend" class="page">
+      <div class="sec">▌ Pane Lines</div>
+      <table class="tbl">
+        <tr>
+          <th>Line</th><th>Color</th><th>Measures</th><th>Watch For</th>
+        </tr>
+        <tr>
+          <td class="bold">QQQ-NQ Spread</td>
+          <td class="bold c-accent">■ DARK BLUE</td>
+          <td>QQQ momentum minus NQ momentum. How far ahead QQQ is running.</td>
+          <td class="c-gold">PRIMARY TRIGGER. Crosses black bands = signal live.</td>
+        </tr>
+        <tr>
+          <td class="bold">DXY-NQ Macro Div</td>
+          <td class="bold c-orange">■ ORANGE</td>
+          <td>DXY session range position vs NQ session range position. Macro divergence.</td>
+          <td class="c-gold">Same side as blue = higher conviction. Opposite = caution.</td>
+        </tr>
+        <tr>
+          <td class="bold">QQQ Momentum</td>
+          <td class="bold c-green">■ LIME GREEN</td>
+          <td>QQQ rate of change. The LEAD instrument. Moves before NQ.</td>
+          <td class="c-gold">Watch it accelerate away from zero. Window is opening.</td>
+        </tr>
+        <tr>
+          <td class="bold">NDX Momentum</td>
+          <td class="bold c-magenta">■ MAGENTA</td>
+          <td>NDX cash index momentum. Sits between QQQ and NQ in chain.</td>
+          <td class="c-gold">Must agree with lime green. Both up = micro confirmed.</td>
+        </tr>
+        <tr>
+          <td class="bold">NQ Momentum</td>
+          <td class="bold">■ WHITE</td>
+          <td>NQ futures rate of change. Your instrument. The laggard.</td>
+          <td class="c-gold">Flat while lime is running = window is open. Get ready.</td>
+        </tr>
+        <tr>
+          <td class="bold">Threshold Bands</td>
+          <td class="bold c-subtle">■ BLACK</td>
+          <td>Dynamic threshold from spread volatility. Auto-adjusts to session.</td>
+          <td class="c-gold">Blue crossing outside bands = signal conditions met.</td>
+        </tr>
+      </table>
+
+      <div class="sec" style="margin-top: clamp(8px,1.2vh,14px)">▌ Background Color — Session Macro Bias</div>
+      <div class="bg-row" style="background:#030f03; border-color:#1a3a1a;">
+        <div class="bg-badge c-green">■ GREEN BG</div>
+        <div>Dollar falling. Macro supports <span class="bold c-green">LONGS</span>. Bias long for the session. Take long signals with more size.</div>
+      </div>
+      <div class="bg-row" style="background:#0f0303; border-color:#3a1a1a;">
+        <div class="bg-badge c-red">■ RED BG</div>
+        <div>Dollar rising. Macro supports <span class="bold c-red">SHORTS</span>. Bias short for the session. Take short signals with more size.</div>
+      </div>
+      <div class="bg-row" style="background:#0f0603; border-color:#3a2a1a;">
+        <div class="bg-badge c-orange">■ DARK BG</div>
+        <div>DXY <span class="bold c-red">HARD BLOCK</span> active. Dollar moving strongly against the trade. Signal blocked entirely. Stay out.</div>
+      </div>
+      <div class="bg-row" style="background:#080808; border-color:#1a1a1a;">
+        <div class="bg-badge c-subtle">■ GREY BG</div>
+        <div>Dollar flat/neutral. No macro bias. Signals still valid but trade both directions with caution.</div>
+      </div>
+    </div>
+
+    <!-- ── SCORES ── -->
+    <div id="scores" class="page">
+      <div class="sec">▌ Signal Strength — The Number on the Triangle</div>
+      <table class="tbl">
+        <tr>
+          <td style="background:#1a1a00; width:15%">
+            <span class="score c-gold">1</span>
+          </td>
+          <td style="background:#1a1a00">
+            <div class="bold" style="font-size:clamp(9px,1.3vw,14px); margin-bottom:4px">SCORE 1 — Micro Only</div>
+            <div>QQQ leading NQ with NDX confirmed. Macro NOT aligned.</div>
+            <div class="c-subtle" style="margin-top:4px">→ Small size. 25-50% of normal. Valid but lowest conviction.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="background:#1a0f00">
+            <span class="score c-orange">2</span>
+          </td>
+          <td style="background:#1a0f00">
+            <div class="bold" style="font-size:clamp(9px,1.3vw,14px); margin-bottom:4px">SCORE 2 — Micro + Macro</div>
+            <div>QQQ leads NQ, NDX confirms <span class="bold">PLUS</span> orange macro line agrees with direction.</div>
+            <div class="c-orange" style="margin-top:4px">→ Medium size. 50-75% of normal. Two independent systems agreeing.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="background:#03150a">
+            <span class="score c-green">3</span>
+          </td>
+          <td style="background:#03150a">
+            <div class="bold" style="font-size:clamp(9px,1.3vw,14px); margin-bottom:4px">SCORE 3 — Full Stack Confluence</div>
+            <div>Micro signal + macro divergence + DXY velocity divergence ALL pointing same direction.</div>
+            <div class="c-green bold" style="margin-top:4px">→ FULL SIZE. No hesitation. This is your wave. Paddle hard.</div>
+          </td>
+        </tr>
+        <tr>
+          <td style="background:#001a08">
+            <span class="score c-green" style="font-size:clamp(18px,3vw,36px)">4</span>
+          </td>
+          <td style="background:#001a08; border-left: 3px solid var(--green);">
+            <div class="bold c-green" style="font-size:clamp(9px,1.3vw,14px); margin-bottom:4px">SCORE 4 — MAXIMUM CONVICTION ████</div>
+            <div>Either a <span class="bold c-green">DXY key level break</span> in the signal direction, OR <span class="bold c-green">velocity divergence combined with 4-hour DXY trend alignment</span>. The system is fully stacked.</div>
+            <div class="c-green bold" style="margin-top:4px">→ MAX SIZE. Larger triangle on chart. Rare — treat it accordingly.</div>
+          </td>
+        </tr>
+      </table>
+
+      <div class="sec" style="margin-top: clamp(8px,1.2vh,14px)">▌ Quick Size Guide</div>
+      <table class="tbl">
+        <tr><th>Score</th><th>Size</th><th>Confidence</th><th>Action</th></tr>
+        <tr>
+          <td class="bold c-gold">1</td>
+          <td>25–50%</td>
+          <td class="c-subtle">Low</td>
+          <td>Enter small, quick exit if no follow-through in 3 bars</td>
+        </tr>
+        <tr>
+          <td class="bold c-orange">2</td>
+          <td>50–75%</td>
+          <td class="c-orange">Medium</td>
+          <td>Standard entry, target nearest key level</td>
+        </tr>
+        <tr>
+          <td class="bold c-green">3</td>
+          <td>100%</td>
+          <td class="c-green">High</td>
+          <td>Full size, wider target, let it run</td>
+        </tr>
+        <tr>
+          <td class="bold c-green" style="font-size:clamp(10px,1.4vw,16px)">4</td>
+          <td class="bold c-green">MAX</td>
+          <td class="c-green bold">Maximum</td>
+          <td class="c-green bold">Largest triangle on chart. Max size. Wider stops. Let it run further.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- ── CHAIN ── -->
+    <div id="chain" class="page">
+      <div class="sec">▌ The Lead-Lag Chain</div>
+      <div class="chain">
+        <span class="chain-item c-orange">DXY moves</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-item c-green">QQQ moves first</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-item c-magenta">NDX confirms</span>
+        <span class="chain-arrow">→</span>
+        <span class="chain-item" style="color:var(--white)">NQ follows</span>
+        <span class="chain-arrow">←</span>
+        <span class="chain-item c-gold">YOUR ENTRY WINDOW</span>
+      </div>
+      <div class="sec">▌ What Each Stage Means</div>
+      <table class="tbl">
+        <tr><th>Stage</th><th>Instrument</th><th>What It Tells You</th><th>Your Action</th></tr>
+        <tr>
+          <td class="bold c-orange">Stage 1</td>
+          <td class="bold c-orange">DXY</td>
+          <td>Dollar moving. Sets the macro bias. Earliest warning of all.</td>
+          <td class="c-subtle">Watch background color. Note direction.</td>
+        </tr>
+        <tr>
+          <td class="bold c-green">Stage 2</td>
+          <td class="bold c-green">QQQ</td>
+          <td>Institutional order flow hitting the most liquid instrument first.</td>
+          <td class="c-subtle">Watch lime green line accelerate. Window starting to open.</td>
+        </tr>
+        <tr>
+          <td class="bold c-magenta">Stage 3</td>
+          <td class="bold c-magenta">NDX</td>
+          <td>Cash index confirming. The move is real, not a fake-out.</td>
+          <td class="c-gold">Magenta agrees with lime = micro signal confirmed. Ready.</td>
+        </tr>
+        <tr>
+          <td class="bold" style="color:var(--white)">Stage 4</td>
+          <td class="bold" style="color:var(--white)">NQ</td>
+          <td>Futures lagging. White line flat while lime is running.</td>
+          <td class="c-gold">TRIANGLE FIRES. Execute. Window is 60-150 seconds.</td>
+        </tr>
+      </table>
+      <div class="sec" style="margin-top:clamp(8px,1.2vh,14px)">▌ Timing</div>
+      <table class="tbl">
+        <tr><th>Window Duration</th><th>Best Sessions</th><th>When Window Closes</th></tr>
+        <tr>
+          <td class="c-gold">2–5 bars on 30s chart<br><span class="c-subtle">(60–150 seconds)</span></td>
+          <td>Open (9:30–10:30 AM)<br>Close (3:00–4:15 PM)<br>News events</td>
+          <td>White NQ momentum catches up to lime QQQ momentum. Blue spread closes back inside black bands.</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- ── DECISION ── -->
+    <div id="decision" class="page">
+      <div class="sec">▌ The 3-Second Decision — Every Time a Triangle Fires</div>
+      <div class="step-row">
+        <div class="step-num">01</div>
+        <div class="step-label c-green">BACKGROUND</div>
+        <div class="step-desc">Green = bias long. Red = bias short. Grey = neutral. Dark = hard block, stay out. This is your session bias — only take signals that match it.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">02</div>
+        <div class="step-label c-accent">BLUE LINE</div>
+        <div class="step-desc">Is it above the black band? Long signal. Below the black band? Short signal. If it's inside the bands — no signal regardless of what anything else is doing.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">03</div>
+        <div class="step-label c-orange">ORANGE LINE</div>
+        <div class="step-desc">Same side as blue? Score goes up — higher conviction. Opposite side? Still tradeable but reduce size. This is your macro confirmation layer.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">04</div>
+        <div class="step-label c-gold">THE NUMBER</div>
+        <div class="step-desc">1 = small. 2 = medium. 3 = full size no hesitation. The number is on the triangle directly on your NQ price chart.</div>
+      </div>
+      <div class="step-row" style="border-bottom:none">
+        <div class="step-num">05</div>
+        <div class="step-label c-green bold">EXECUTE</div>
+        <div class="step-desc">Entry at market. Stop at nearest Borts Wave OB or session level. Target at next VP level (POC, VAH, VAL). Don't overthink it — the system already did the work.</div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.2vh,14px)">▌ Pre-Market Routine (Before 9:30 AM)</div>
+      <div class="step-row">
+        <div class="step-num">A</div>
+        <div class="step-label">DXY Trend</div>
+        <div class="step-desc">Is DXY up or down overnight? That's your initial macro bias for the session open.</div>
+      </div>
+      <div class="step-row">
+        <div class="step-num">B</div>
+        <div class="step-label">Borts Wave</div>
+        <div class="step-desc">Note the key levels near current price — W1 POC, 5D VAH/VAL, any fresh OBs. These are your targets and stops.</div>
+      </div>
+      <div class="step-row" style="border-bottom:none">
+        <div class="step-num">C</div>
+        <div class="step-label">Direction</div>
+        <div class="step-desc">Decide your directional bias before the open. When the triangle fires you should already know which signals you're taking.</div>
+      </div>
+    </div>
+
+    <!-- ── DO/DONT ── -->
+    <div id="dodonts" class="page">
+      <div class="sec">▌ Rules — Do This / Not That</div>
+      <div class="dodonts">
+        <div class="do-col">
+          <div class="do-header">✅ DO THIS</div>
+          <div class="do-item">Wait for the triangle before acting</div>
+          <div class="do-item">Use Borts Wave levels for stops and targets</div>
+          <div class="do-item">Size up on score 3 — all layers agree</div>
+          <div class="do-item">Trade WITH the background color bias</div>
+          <div class="do-item">Respect the hard block — dark BG means stay out</div>
+          <div class="do-item">Watch lime green (QQQ) accelerate first</div>
+          <div class="do-item">Paper trade 2 weeks minimum before live size</div>
+          <div class="do-item">Be most aggressive at open and close sessions</div>
+          <div class="do-item">Reduce size during midday 11:30–1:00 PM chop</div>
+        </div>
+        <div class="dont-col">
+          <div class="dont-header">🚫 NOT THAT</div>
+          <div class="dont-item">Anticipate before triangle fires</div>
+          <div class="dont-item">Enter without a defined stop level</div>
+          <div class="dont-item">Trade score 1 with full size</div>
+          <div class="dont-item">Short into a green background</div>
+          <div class="dont-item">Override the DXY hard block</div>
+          <div class="dont-item">Ignore the pane — monitor it continuously</div>
+          <div class="dont-item">Go full size immediately on live account</div>
+          <div class="dont-item">Trade news shock events — system can't predict them</div>
+          <div class="dont-item">Fight a score 3 signal — ever</div>
+        </div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.2vh,14px)">▌ Best vs Low Probability Sessions</div>
+      <div class="dodonts">
+        <div class="do-col">
+          <div class="do-header">HIGH PROBABILITY</div>
+          <div class="do-item">Strong trending day with clear DXY direction</div>
+          <div class="do-item">Open session 9:30–10:30 AM</div>
+          <div class="do-item">Close session 3:00–4:15 PM</div>
+          <div class="do-item">Macro news driving DXY move first</div>
+          <div class="do-item">Background color matches signal direction</div>
+          <div class="do-item">Blue AND orange on same side simultaneously</div>
+        </div>
+        <div class="dont-col">
+          <div class="dont-header">LOW PROBABILITY</div>
+          <div class="dont-item">Choppy low-volume session — QQQ and NQ in lockstep</div>
+          <div class="dont-item">Midday chop 11:30 AM – 1:00 PM</div>
+          <div class="dont-item">Random news shock — no warning in data</div>
+          <div class="dont-item">Signal fires against background color</div>
+          <div class="dont-item">Blue and orange on opposite sides</div>
+          <div class="dont-item">DXY flat all day — no macro read</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SETTINGS ── -->
+    <div id="settings" class="page">
+      <div class="sec">▌ Settings Quick Reference</div>
+      <div class="setting-row" style="border-bottom: 1px solid var(--accent); padding-bottom: clamp(3px,0.5vh,6px);">
+        <div class="bold c-accent">SETTING</div>
+        <div class="bold c-accent">DEFAULT</div>
+        <div class="bold c-accent">WHAT IT DOES</div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-name">Momentum Lookback</div>
+        <div class="setting-val">3 bars</div>
+        <div class="setting-desc">How many bars to measure momentum. Lower = more sensitive, more signals. Higher = fewer, cleaner. Start at 3 on 30s.</div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-name">Threshold Multiplier</div>
+        <div class="setting-val">1.5×</div>
+        <div class="setting-desc">How far spread must deviate before signaling. Raise to 2.0 for fewer cleaner signals. Lower to 1.0 for more activity.</div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-name">DXY ROC Length</div>
+        <div class="setting-val">5 bars</div>
+        <div class="setting-desc">How many bars to measure DXY rate of change. Longer = smoother, less noise. Keep at 5 for 30s chart.</div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-name">DXY Threshold %</div>
+        <div class="setting-val">0.02%</div>
+        <div class="setting-desc">Minimum DXY move to be considered directional. Below this = grey neutral background.</div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-name">DXY Hard Block %</div>
+        <div class="setting-val">0.05%</div>
+        <div class="setting-desc">If DXY moves this hard AGAINST your trade direction, signal blocked entirely. Dark background = blocked.</div>
+      </div>
+      <div class="setting-row">
+        <div class="setting-name">Macro Divergence %</div>
+        <div class="setting-val">30%</div>
+        <div class="setting-desc">How far apart DXY and NQ session range positions must be to upgrade signal score. Try 15–20% on quieter sessions.</div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.2vh,14px)">▌ Tuning Tips</div>
+      <table class="tbl">
+        <tr><th>If You See</th><th>Try This</th></tr>
+        <tr><td>Too many signals, lots of noise</td><td class="c-gold">Raise Threshold Multiplier to 2.0</td></tr>
+        <tr><td>Too few signals, missing moves</td><td class="c-gold">Lower Threshold Multiplier to 1.0</td></tr>
+        <tr><td>Score 2/3 never fires</td><td class="c-gold">Lower Macro Divergence % to 15–20</td></tr>
+        <tr><td>False signals during dollar spikes</td><td class="c-gold">Lower DXY Hard Block % to 0.03</td></tr>
+        <tr><td>Background always grey</td><td class="c-gold">Lower DXY Threshold % to 0.01</td></tr>
+      </table>
+    </div>
+
+    <!-- ── SMT ── -->
+    <div id="smt" class="page">
+      <div class="sec">▌ SMT Divergence — What It Is</div>
+      <div style="padding: clamp(6px,1vh,12px); background: var(--panel); border: 1px solid var(--border); margin-bottom: clamp(4px,0.8vh,8px); font-size: clamp(8px,1.1vw,12px); line-height:1.6;">
+        <span class="c-white">SMT (Smart Money Technique) divergence occurs when </span><span class="c-accent bold">NQ and ES stop moving in lockstep</span><span class="c-white">. When two instruments that normally correlate tightly diverge in their highs or lows, it signals that one is being pushed by institutional order flow while the other is not — and the lagging instrument is likely to catch up.</span>
+      </div>
+
+      <div class="sec">▌ The Two SMT Signals</div>
+      <div class="bg-row" style="background:#030f03; border-color:#1a3a1a; margin-bottom: clamp(4px,0.6vh,8px);">
+        <div class="bg-badge c-green">▲ BULL SMT</div>
+        <div>
+          <div class="bold c-green" style="margin-bottom:4px">NQ makes a Lower Low — ES does NOT (ES holds higher)</div>
+          <div class="c-subtle">NQ weakness is likely temporary. ES is holding support. NQ is being pushed down and is likely to snap back up. Look for long entries.</div>
+        </div>
+      </div>
+      <div class="bg-row" style="background:#0f0303; border-color:#3a1a1a;">
+        <div class="bg-badge c-red">▼ BEAR SMT</div>
+        <div>
+          <div class="bold c-red" style="margin-bottom:4px">NQ makes a Higher High — ES does NOT (ES stays lower)</div>
+          <div class="c-subtle">NQ strength is not confirmed by ES. The high is likely a liquidity grab. NQ is likely to roll over. Look for short entries.</div>
+        </div>
+      </div>
+
+      <div class="sec" style="margin-top:clamp(8px,1.2vh,14px)">▌ SMT Across Timeframes — Table in Indicator</div>
+      <table class="tbl">
+        <tr><th>Timeframe</th><th>What It Means When Active</th><th>How to Use It</th></tr>
+        <tr>
+          <td class="bold c-accent">4H</td>
+          <td>Major institutional divergence. Highest conviction.</td>
+          <td class="c-gold">Strongly bias in SMT direction for entire session.</td>
+        </tr>
+        <tr>
+          <td class="bold c-accent">1H</td>
+          <td>Significant divergence. Strong intraday signal.</td>
+          <td class="c-gold">Bias direction for next 1-2 hours of trading.</td>
+        </tr>
+        <tr>
+          <td class="bold c-accent">30M</td>
+          <td>Mid-range divergence. Useful for session context.</td>
+          <td class="c-gold">Confirms direction when aligned with 1H or 4H.</td>
+        </tr>
+        <tr>
+          <td class="bold c-accent">15M</td>
+          <td>Short-term divergence. Good entry timing signal.</td>
+          <td class="c-gold">Use to time entries when higher TFs agree.</td>
+        </tr>
+        <tr>
+          <td class="bold c-accent">5M</td>
+          <td>Near-term divergence. Quick scalp signal.</td>
+          <td class="c-gold">Entry trigger when 15M+ already aligned.</td>
+        </tr>
+        <tr>
+          <td class="bold c-accent">1M</td>
+          <td>Micro divergence. Very short-term signal.</td>
+          <td class="c-gold">Precision entry timing only. Never use alone.</td>
+        </tr>
+      </table>
+
+      <div class="sec" style="margin-top:clamp(8px,1.2vh,14px)">▌ SMT + Edge Triangle — Combined Reading</div>
+      <table class="tbl">
+        <tr><th>What You See</th><th>What It Means</th><th>Action</th></tr>
+        <tr>
+          <td><span class="c-green bold">Bull SMT on 1H or 4H</span> + <span class="c-green bold">Green triangle fires</span></td>
+          <td class="c-green">Highest conviction long setup. Both intermarket and structure agree.</td>
+          <td class="c-green bold">MAX SIZE. This is the trade.</td>
+        </tr>
+        <tr>
+          <td><span class="c-red bold">Bear SMT on 1H or 4H</span> + <span class="c-red bold">Red triangle fires</span></td>
+          <td class="c-red">Highest conviction short setup. Both intermarket and structure agree.</td>
+          <td class="c-red bold">MAX SIZE. This is the trade.</td>
+        </tr>
+        <tr>
+          <td><span class="c-green bold">Bull SMT active</span> + <span class="c-red bold">Red triangle fires</span></td>
+          <td class="c-orange">Conflict. SMT says buy, momentum says sell.</td>
+          <td class="c-orange">Skip or reduce size significantly.</td>
+        </tr>
+        <tr>
+          <td>SMT on 5M or 1M only</td>
+          <td class="c-subtle">Low timeframe noise. Not enough on its own.</td>
+          <td class="c-subtle">Use only to time entry, not as standalone signal.</td>
+        </tr>
+        <tr>
+          <td>Multiple TFs showing same SMT</td>
+          <td class="c-gold">Strong structural bias. Institutional footprint confirmed.</td>
+          <td class="c-gold">Trade aggressively in that direction all session.</td>
+        </tr>
+      </table>
+
+      <div class="sec" style="margin-top:clamp(8px,1.2vh,14px)">▌ NQ vs ES Structure Display in Table</div>
+      <div style="padding: clamp(6px,1vh,12px); background: var(--panel); border: 1px solid var(--border); font-size: clamp(8px,1.1vw,12px); line-height:1.8;">
+        The SMT row in the indicator table shows <span class="c-red bold">NQ</span> and <span class="c-green bold">ES</span> structure side by side:<br>
+        <span class="c-red bold">NQ LL</span> + <span class="c-green bold">ES HH</span> = <span class="c-green bold">Bullish SMT active</span> — NQ made lower low, ES made higher high<br>
+        <span class="c-red bold">NQ HH</span> + <span class="c-green bold">ES LL</span> = <span class="c-red bold">Bearish SMT active</span> — NQ made higher high, ES made lower low<br>
+        <span class="c-subtle">Timeframe cells (4H · 1H · 30M · 15M · 5M · 1M) show ▲ green or ▼ red when SMT is active on that timeframe.</span>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    Borts Edge v5.2 &nbsp;·&nbsp; 30s Chart &nbsp;·&nbsp; RTH Only 9:30–4:15 ET &nbsp;·&nbsp; Paper trade 2 weeks minimum before live size
+  </div>
+
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
